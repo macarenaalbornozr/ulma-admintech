@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<!-- saved from url=(0062)blob:https://www.kimi.com/87867424-7c9c-4ccb-a6fc-42816a8d62d9 -->
+<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ULMA AdminTech — Fase 2 | Modelo Organizativo y Gestión del Cambio</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0a1628;--navy-light:#0f1d35;--navy-card:#111d33;--electric:#00d4ff;--cyan:#00e5ff;--cyan-soft:rgba(0,212,255,0.08);--cyan-glow:rgba(0,212,255,0.25);--white:#fff;--gray-100:#e2e8f0;--gray-300:#94a3b8;--gray-500:#64748b;--gray-700:#334155;--accent-warm:#ff6b6b;--accent-green:#10b981;--accent-amber:#f59e0b;--accent-purple:#8b5cf6;}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--navy);color:var(--white);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.nav-bar{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:16px 40px;background:rgba(10,22,40,0.85);backdrop-filter:blur(20px);border-bottom:1px solid rgba(0,212,255,0.1)}
+.nav-logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;letter-spacing:3px;color:var(--electric);text-transform:uppercase}
+.nav-logo span{color:var(--gray-300);font-weight:400}
+.nav-progress{display:flex;gap:6px;align-items:center}
+.nav-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.15);cursor:pointer;transition:all .4s cubic-bezier(0.4,0,0.2,1)}
+.nav-dot.active{background:var(--electric);box-shadow:0 0 12px var(--cyan-glow);width:24px;border-radius:4px}
+.nav-controls{display:flex;gap:12px;align-items:center}
+.nav-btn{width:36px;height:36px;border-radius:8px;border:1px solid rgba(0,212,255,0.2);background:transparent;color:var(--electric);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;transition:all .3s ease}
+.nav-btn:hover{background:var(--cyan-soft);border-color:var(--electric)}
+.slide-counter{font-family:'Space Grotesk',sans-serif;font-size:13px;color:var(--gray-500);min-width:60px;text-align:center}
+.slides-container{position:relative;width:100vw;height:100vh;overflow:hidden}
+.slide{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:80px 60px 60px;opacity:0;transform:translateX(100px) scale(0.95);transition:all .8s cubic-bezier(0.4,0,0.2,1);pointer-events:none;visibility:hidden}
+.slide.active{opacity:1;transform:translateX(0) scale(1);pointer-events:all;visibility:visible}
+.slide.prev{opacity:0;transform:translateX(-100px) scale(0.95)}
+.bg-grid{position:fixed;top:0;left:0;width:100%;height:100%;background-image:linear-gradient(rgba(0,212,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,0.03) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:0}
+.bg-glow{position:fixed;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(0,212,255,0.08) 0%,transparent 70%);pointer-events:none;z-index:0;animation:floatGlow 12s ease-in-out infinite}
+.bg-glow-1{top:-200px;right:-200px}
+.bg-glow-2{bottom:-200px;left:-200px;animation-delay:-6s}
+@keyframes floatGlow{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,-30px) scale(1.1)}}
+.slide-hero{background:linear-gradient(135deg,var(--navy) 0%,#061020 100%)}
+.hero-content{text-align:center;max-width:900px;position:relative;z-index:2}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 20px;border-radius:100px;border:1px solid rgba(0,212,255,0.3);background:rgba(0,212,255,0.05);font-size:12px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--electric);margin-bottom:40px;animation:pulseBadge 3s ease-in-out infinite}
+@keyframes pulseBadge{0%,100%{box-shadow:0 0 0 0 rgba(0,212,255,0.2)}50%{box-shadow:0 0 20px 5px rgba(0,212,255,0.1)}}
+.hero-title{font-family:'Space Grotesk',sans-serif;font-size:clamp(48px,8vw,96px);font-weight:700;line-height:1.05;margin-bottom:16px;background:linear-gradient(135deg,var(--white) 0%,var(--electric) 50%,var(--cyan) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-subtitle{font-size:clamp(18px,3vw,28px);font-weight:300;color:var(--gray-300);margin-bottom:48px;letter-spacing:1px}
+.hero-claim{font-size:20px;font-weight:500;color:var(--electric);padding:20px 40px;border-left:3px solid var(--electric);background:linear-gradient(90deg,rgba(0,212,255,0.08) 0%,transparent 100%);text-align:left;max-width:500px;margin:0 auto;font-style:italic}
+.hero-visual{position:absolute;bottom:60px;left:50%;transform:translateX(-50%);display:flex;gap:40px;opacity:0.6}
+.hero-icon{width:48px;height:48px;border:1px solid rgba(0,212,255,0.3);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;animation:iconFloat 4s ease-in-out infinite}
+.hero-icon:nth-child(2){animation-delay:-1.3s}
+.hero-icon:nth-child(3){animation-delay:-2.6s}
+@keyframes iconFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.slide-starting{background:var(--navy)}
+.slide-header{position:absolute;top:100px;left:60px;right:60px}
+.slide-label{font-size:11px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--electric);margin-bottom:12px}
+.slide-title{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,4vw,44px);font-weight:700;line-height:1.2;max-width:700px}
+.diagram-container{display:flex;align-items:center;justify-content:center;gap:0;margin-top:40px}
+.diagram-node{width:180px;padding:28px 20px;border-radius:16px;text-align:center;position:relative;transition:all .5s ease}
+.diagram-node.tech{background:linear-gradient(135deg,rgba(0,212,255,0.15) 0%,rgba(0,212,255,0.05) 100%);border:1px solid rgba(0,212,255,0.3)}
+.diagram-node.people{background:linear-gradient(135deg,rgba(139,92,246,0.15) 0%,rgba(139,92,246,0.05) 100%);border:1px solid rgba(139,92,246,0.3)}
+.diagram-node.org{background:linear-gradient(135deg,rgba(16,185,129,0.15) 0%,rgba(16,185,129,0.05) 100%);border:1px solid rgba(16,185,129,0.3)}
+.diagram-node.impact{background:linear-gradient(135deg,rgba(245,158,11,0.15) 0%,rgba(245,158,11,0.05) 100%);border:1px solid rgba(245,158,11,0.3)}
+.diagram-node .node-icon{font-size:32px;margin-bottom:12px}
+.diagram-node .node-label{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:600;margin-bottom:6px}
+.diagram-node .node-desc{font-size:12px;color:var(--gray-500);line-height:1.4}
+.diagram-arrow{width:60px;height:2px;background:linear-gradient(90deg,transparent,var(--gray-500),transparent);position:relative}
+.diagram-arrow::after{content:'›';position:absolute;right:-8px;top:50%;transform:translateY(-50%);color:var(--gray-500);font-size:20px}
+.key-messages{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:60px;max-width:1000px}
+.key-msg{padding:20px;border-radius:12px;background:var(--navy-card);border:1px solid rgba(255,255,255,0.05)}
+.key-msg .msg-num{font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:700;color:var(--electric);opacity:0.4;margin-bottom:8px}
+.key-msg p{font-size:14px;line-height:1.5;color:var(--gray-300)}
+.slide-objective{background:linear-gradient(180deg,var(--navy) 0%,var(--navy-light) 100%)}
+.objective-statement{font-family:'Space Grotesk',sans-serif;font-size:clamp(24px,4vw,40px);font-weight:700;text-align:center;max-width:800px;line-height:1.3;margin-bottom:60px;background:linear-gradient(135deg,var(--white) 0%,var(--electric) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.objective-schema{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;max-width:900px}
+.schema-pill{padding:14px 28px;border-radius:100px;border:1px solid rgba(0,212,255,0.2);background:rgba(0,212,255,0.05);font-size:15px;font-weight:500;color:var(--gray-100);display:flex;align-items:center;gap:10px;transition:all .3s ease}
+.schema-pill:hover{border-color:var(--electric);background:rgba(0,212,255,0.1);transform:translateY(-2px)}
+.schema-pill .pill-icon{font-size:18px}
+.objective-final{margin-top:50px;padding:24px 48px;border-radius:16px;background:linear-gradient(135deg,rgba(0,212,255,0.1) 0%,rgba(139,92,246,0.1) 100%);border:1px solid rgba(0,212,255,0.2);text-align:center;max-width:600px}
+.objective-final p{font-size:18px;font-weight:600;color:var(--white)}
+.slide-specific{background:var(--navy)}
+.obj-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:1100px;width:100%}
+.obj-card{padding:32px 24px;border-radius:16px;background:var(--navy-card);border:1px solid rgba(255,255,255,0.05);text-align:center;transition:all .4s cubic-bezier(0.4,0,0.2,1);position:relative;overflow:hidden}
+.obj-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--electric),var(--accent-purple));opacity:0;transition:opacity .3s ease}
+.obj-card:hover{transform:translateY(-6px);border-color:rgba(0,212,255,0.2);box-shadow:0 20px 40px rgba(0,0,0,0.3)}
+.obj-card:hover::before{opacity:1}
+.obj-card .card-icon{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 16px;background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.2)}
+.obj-card h3{font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:600;margin-bottom:8px;color:var(--white)}
+.obj-card p{font-size:12px;color:var(--gray-500);line-height:1.5}
+.slide-commercial{background:linear-gradient(135deg,var(--navy) 0%,#0a1a2e 50%,var(--navy-light) 100%)}
+.commercial-layout{display:grid;grid-template-columns:1fr 1fr;gap:60px;max-width:1100px;width:100%;align-items:center}
+.commercial-left{display:flex;flex-direction:column;gap:32px}
+.commercial-claim{font-family:'Space Grotesk',sans-serif;font-size:clamp(24px,3.5vw,38px);font-weight:700;line-height:1.25;background:linear-gradient(135deg,var(--white) 0%,var(--electric) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.commercial-flow{display:flex;align-items:center;gap:16px;padding:20px;border-radius:12px;background:var(--navy-card);border:1px solid rgba(0,212,255,0.1)}
+.flow-step{flex:1;text-align:center;padding:16px;border-radius:10px;font-size:13px;font-weight:600}
+.flow-step.step-1{background:rgba(0,212,255,0.1);color:var(--electric)}
+.flow-step.step-2{background:rgba(139,92,246,0.1);color:var(--accent-purple)}
+.flow-step.step-3{background:rgba(16,185,129,0.1);color:var(--accent-green)}
+.flow-arrow{color:var(--gray-500);font-size:20px}
+.commercial-right{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.benefit-item{padding:24px 20px;border-radius:14px;background:var(--navy-card);border:1px solid rgba(255,255,255,0.05);transition:all .3s ease}
+.benefit-item:hover{border-color:rgba(0,212,255,0.2);transform:scale(1.02)}
+.benefit-item .benefit-icon{font-size:28px;margin-bottom:12px}
+.benefit-item h4{font-size:14px;font-weight:600;margin-bottom:6px;color:var(--white)}
+.benefit-item p{font-size:12px;color:var(--gray-500);line-height:1.4}
+.slide-scope{background:var(--navy)}
+.scope-columns{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;max-width:1200px;width:100%;margin-top:40px}
+.scope-col{position:relative;padding:32px 24px;border-radius:20px;background:var(--navy-card);border:1px solid rgba(255,255,255,0.05);transition:all .4s ease}
+.scope-col::before{content:'';position:absolute;top:0;left:24px;right:24px;height:3px;border-radius:0 0 4px 4px}
+.scope-col:nth-child(1)::before{background:var(--electric)}
+.scope-col:nth-child(2)::before{background:var(--accent-purple)}
+.scope-col:nth-child(3)::before{background:var(--accent-green)}
+.scope-col:nth-child(4)::before{background:var(--accent-amber)}
+.scope-col:hover{transform:translateY(-8px);border-color:rgba(255,255,255,0.1)}
+.scope-num{font-family:'Space Grotesk',sans-serif;font-size:48px;font-weight:700;color:rgba(255,255,255,0.06);position:absolute;top:20px;right:20px}
+.scope-icon{font-size:36px;margin-bottom:20px}
+.scope-col h3{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:600;margin-bottom:12px;color:var(--white)}
+.scope-col p{font-size:13px;color:var(--gray-500);line-height:1.6;margin-bottom:20px}
+.scope-deliverables{display:flex;flex-direction:column;gap:8px}
+.deliverable{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--gray-300)}
+.deliverable::before{content:'›';color:var(--electric);font-weight:700}
+.scope-connector{position:absolute;top:50%;right:-24px;width:24px;height:2px;background:linear-gradient(90deg,var(--gray-700),transparent);z-index:1}
+.scope-col:last-child .scope-connector{display:none}
+.slide-block1{background:linear-gradient(180deg,var(--navy) 0%,#0d1b30 100%)}
+.matrix-container{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:1000px;width:100%;margin-top:40px}
+.matrix-card{padding:32px 24px;border-radius:16px;text-align:center;transition:all .4s ease;position:relative;overflow:hidden}
+.matrix-card.stay{background:linear-gradient(135deg,rgba(148,163,184,0.1) 0%,rgba(148,163,184,0.05) 100%);border:1px solid rgba(148,163,184,0.2)}
+.matrix-card.assisted{background:linear-gradient(135deg,rgba(0,212,255,0.12) 0%,rgba(0,212,255,0.05) 100%);border:1px solid rgba(0,212,255,0.25)}
+.matrix-card.auto{background:linear-gradient(135deg,rgba(16,185,129,0.12) 0%,rgba(16,185,129,0.05) 100%);border:1px solid rgba(16,185,129,0.25)}
+.matrix-card.remove{background:linear-gradient(135deg,rgba(245,158,11,0.12) 0%,rgba(245,158,11,0.05) 100%);border:1px solid rgba(245,158,11,0.25)}
+.matrix-card .matrix-pct{font-family:'Space Grotesk',sans-serif;font-size:48px;font-weight:700;margin-bottom:8px}
+.matrix-card.stay .matrix-pct{color:var(--gray-300)}
+.matrix-card.assisted .matrix-pct{color:var(--electric)}
+.matrix-card.auto .matrix-pct{color:var(--accent-green)}
+.matrix-card.remove .matrix-pct{color:var(--accent-amber)}
+.matrix-card h4{font-size:16px;font-weight:600;margin-bottom:8px;color:var(--white)}
+.matrix-card p{font-size:12px;color:var(--gray-500);line-height:1.5}
+.matrix-card .matrix-examples{margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.05);font-size:11px;color:var(--gray-500);text-align:left}
+.block1-additional{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1000px;margin-top:40px}
+.add-card{padding:24px;border-radius:12px;background:var(--navy-card);border:1px solid rgba(255,255,255,0.05)}
+.add-card h5{font-size:13px;font-weight:600;color:var(--electric);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.add-card ul{list-style:none;font-size:12px;color:var(--gray-500);line-height:1.8}
+.slide-block2{background:var(--navy)}
+.org-model{display:flex;gap:40px;max-width:1100px;width:100%;margin-top:40px;align-items:stretch}
+.org-visual{flex:1.2;display:flex;flex-direction:column;gap:16px}
+.org-tier{display:flex;gap:12px;align-items:stretch}
+.org-box{flex:1;padding:20px 16px;border-radius:12px;text-align:center;font-size:13px;font-weight:500;position:relative}
+.org-box.governance{background:linear-gradient(135deg,rgba(0,212,255,0.15) 0%,rgba(0,212,255,0.05) 100%);border:1px solid rgba(0,212,255,0.3);color:var(--electric)}
+.org-box.pool{background:linear-gradient(135deg,rgba(139,92,246,0.15) 0%,rgba(139,92,246,0.05) 100%);border:1px solid rgba(139,92,246,0.3);color:var(--accent-purple)}
+.org-box.areas{background:linear-gradient(135deg,rgba(16,185,129,0.15) 0%,rgba(16,185,129,0.05) 100%);border:1px solid rgba(16,185,129,0.3);color:var(--accent-green)}
+.org-box .box-label{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;opacity:0.8}
+.org-connector{display:flex;justify-content:center;align-items:center;height:30px}
+.org-connector .v-line{width:2px;height:100%;background:linear-gradient(180deg,var(--gray-700),var(--gray-700))}
+.org-details{flex:1;display:flex;flex-direction:column;gap:16px}
+.detail-card{padding:20px 24px;border-radius:12px;background:var(--navy-card);border:1px solid rgba(255,255,255,0.05);border-left:3px solid var(--electric)}
+.detail-card h4{font-size:14px;font-weight:600;color:var(--white);margin-bottom:6px}
+.detail-card p{font-size:12px;color:var(--gray-500);line-height:1.5}
+.slide-block3{background:linear-gradient(135deg,var(--navy) 0%,#0d1b30 100%)}
+.split-layout{display:grid;grid-template-columns:1fr 1fr;gap:40px;max-width:1100px;width:100%;margin-top:40px}
+.split-panel{padding:40px;border-radius:20px;position:relative;overflow:hidden}
+.split-panel.quant{background:linear-gradient(135deg,rgba(0,212,255,0.08) 0%,rgba(0,212,255,0.02) 100%);border:1px solid rgba(0,212,255,0.15)}
+.split-panel.qual{background:linear-gradient(135deg,rgba(139,92,246,0.08) 0%,rgba(139,92,246,0.02) 100%);border:1px solid rgba(139,92,246,0.15)}
+.split-panel .panel-header{display:flex;align-items:center;gap:12px;margin-bottom:32px}
+.panel-header .panel-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px}
+.quant .panel-icon{background:rgba(0,212,255,0.1)}
+.qual .panel-icon{background:rgba(139,92,246,0.1)}
+.panel-header h3{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600}
+.quant h3{color:var(--electric)}
+.qual h3{color:var(--accent-purple)}
+.panel-items{display:flex;flex-direction:column;gap:16px}
+.panel-item{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.05)}
+.panel-item .item-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.quant .item-dot{background:var(--electric)}
+.qual .item-dot{background:var(--accent-purple)}
+.panel-item span{font-size:14px;color:var(--gray-300)}
+.split-message{grid-column:1/-1;text-align:center;padding:24px;border-radius:12px;background:var(--navy-card);border:1px solid rgba(255,255,255,0.05);font-size:16px;font-weight:500;color:var(--gray-300);font-style:italic}
+.slide-block4{background:var(--navy)}
+.journey-timeline{display:flex;justify-content:space-between;align-items:flex-start;max-width:1100px;width:100%;margin-top:40px;position:relative}
+.journey-timeline::before{content:'';position:absolute;top:28px;left:60px;right:60px;height:2px;background:linear-gradient(90deg,var(--electric),var(--accent-purple),var(--accent-green),var(--accent-amber),var(--accent-warm));opacity:0.3}
+.journey-step{display:flex;flex-direction:column;align-items:center;text-align:center;width:140px;position:relative;z-index:2}
+.journey-step .step-node{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:20px;border:2px solid;background:var(--navy);transition:all .4s ease}
+.journey-step:nth-child(1) .step-node{border-color:var(--electric);color:var(--electric)}
+.journey-step:nth-child(2) .step-node{border-color:var(--accent-purple);color:var(--accent-purple)}
+.journey-step:nth-child(3) .step-node{border-color:var(--accent-green);color:var(--accent-green)}
+.journey-step:nth-child(4) .step-node{border-color:var(--accent-amber);color:var(--accent-amber)}
+.journey-step:nth-child(5) .step-node{border-color:var(--accent-warm);color:var(--accent-warm)}
+.journey-step:nth-child(6) .step-node{border-color:var(--gray-300);color:var(--gray-300)}
+.journey-step:hover .step-node{transform:scale(1.15);box-shadow:0 0 30px rgba(0,212,255,0.2)}
+.journey-step h4{font-size:14px;font-weight:600;color:var(--white);margin-bottom:6px}
+.journey-step p{font-size:11px;color:var(--gray-500);line-height:1.4}
+.journey-message{margin-top:60px;padding:28px 48px;border-radius:16px;background:linear-gradient(135deg,rgba(0,212,255,0.08) 0%,rgba(139,92,246,0.08) 100%);border:1px solid rgba(0,212,255,0.15);text-align:center;max-width:700px}
+.journey-message p{font-size:18px;font-weight:500;color:var(--white);font-style:italic}
+.slide-benefits{background:linear-gradient(180deg,var(--navy) 0%,var(--navy-light) 100%)}
+.benefits-dashboard{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;max-width:1100px;width:100%;margin-top:40px}
+.benefit-kpi{padding:28px 20px;border-radius:16px;text-align:center;background:var(--navy-card);border:1px solid rgba(255,255,255,0.05);transition:all .4s ease}
+.benefit-kpi:hover{transform:translateY(-4px);border-color:rgba(0,212,255,0.2)}
+.benefit-kpi .kpi-icon{font-size:32px;margin-bottom:14px}
+.benefit-kpi h4{font-size:13px;font-weight:600;color:var(--white);margin-bottom:6px;line-height:1.3}
+.benefit-kpi .kpi-desc{font-size:11px;color:var(--gray-500);line-height:1.4}
+.benefits-summary{display:flex;gap:40px;margin-top:50px;justify-content:center}
+.summary-stat{text-align:center;padding:0 30px;border-right:1px solid rgba(255,255,255,0.08)}
+.summary-stat:last-child{border-right:none}
+.summary-stat .stat-num{font-family:'Space Grotesk',sans-serif;font-size:42px;font-weight:700;color:var(--electric);line-height:1}
+.summary-stat .stat-label{font-size:12px;color:var(--gray-500);margin-top:8px;text-transform:uppercase;letter-spacing:1px}
+.slide-closing{background:linear-gradient(135deg,#061020 0%,var(--navy) 50%,#0a1a2e 100%)}
+.closing-content{text-align:center;max-width:800px;position:relative;z-index:2}
+.closing-title{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,4.5vw,48px);font-weight:700;line-height:1.2;margin-bottom:40px;background:linear-gradient(135deg,var(--white) 0%,var(--electric) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.closing-message{font-size:18px;line-height:1.7;color:var(--gray-300);margin-bottom:50px;padding:32px 40px;border-radius:16px;background:var(--navy-card);border:1px solid rgba(0,212,255,0.1);text-align:left}
+.closing-visual{display:flex;justify-content:center;align-items:center;gap:30px;margin-bottom:50px}
+.closing-node{width:80px;height:80px;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:32px;border:2px solid;transition:all .4s ease}
+.closing-node.people{border-color:var(--accent-purple);color:var(--accent-purple)}
+.closing-node.ai{border-color:var(--electric);color:var(--electric)}
+.closing-node.ops{border-color:var(--accent-green);color:var(--accent-green)}
+.closing-node:hover{transform:scale(1.1);box-shadow:0 0 40px rgba(0,212,255,0.15)}
+.closing-connector{width:60px;height:2px;background:linear-gradient(90deg,var(--accent-purple),var(--electric),var(--accent-green));opacity:0.5}
+.closing-claim{font-family:'Space Grotesk',sans-serif;font-size:clamp(18px,3vw,28px);font-weight:600;color:var(--electric);letter-spacing:2px;text-transform:uppercase}
+.closing-claim span{color:var(--gray-500)}
+.slide-footer{position:absolute;bottom:24px;left:60px;right:60px;display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--gray-700);z-index:10}
+.slide-footer .confidential{display:flex;align-items:center;gap:6px}
+@media(max-width:1024px){.slide{padding:80px 30px 60px}.obj-grid{grid-template-columns:repeat(2,1fr)}.scope-columns{grid-template-columns:repeat(2,1fr)}.commercial-layout{grid-template-columns:1fr}.commercial-right{grid-template-columns:1fr 1fr}.split-layout{grid-template-columns:1fr}.benefits-dashboard{grid-template-columns:repeat(3,1fr)}.key-messages{grid-template-columns:repeat(2,1fr)}.matrix-container{grid-template-columns:repeat(2,1fr)}.block1-additional{grid-template-columns:1fr}.org-model{flex-direction:column}.journey-timeline{flex-wrap:wrap;gap:30px}.journey-timeline::before{display:none}.benefits-summary{flex-wrap:wrap}}
+@media(max-width:640px){.obj-grid{grid-template-columns:1fr}.scope-columns{grid-template-columns:1fr}.commercial-right{grid-template-columns:1fr}.benefits-dashboard{grid-template-columns:repeat(2,1fr)}.key-messages{grid-template-columns:1fr}.matrix-container{grid-template-columns:1fr}.diagram-container{flex-direction:column;gap:20px}.diagram-arrow{transform:rotate(90deg)}.nav-bar{padding:12px 16px}.slide{padding:70px 16px 50px}}
+.slide.active .hero-badge{animation:fadeInUp .8s .2s both}
+.slide.active .hero-title{animation:fadeInUp .8s .4s both}
+.slide.active .hero-subtitle{animation:fadeInUp .8s .6s both}
+.slide.active .hero-claim{animation:fadeInUp .8s .8s both}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.slide.active .obj-card{animation:cardEnter .6s cubic-bezier(0.4,0,0.2,1) both}
+.slide.active .obj-card:nth-child(1){animation-delay:.1s}
+.slide.active .obj-card:nth-child(2){animation-delay:.15s}
+.slide.active .obj-card:nth-child(3){animation-delay:.2s}
+.slide.active .obj-card:nth-child(4){animation-delay:.25s}
+.slide.active .obj-card:nth-child(5){animation-delay:.3s}
+.slide.active .obj-card:nth-child(6){animation-delay:.35s}
+.slide.active .obj-card:nth-child(7){animation-delay:.4s}
+.slide.active .obj-card:nth-child(8){animation-delay:.45s}
+@keyframes cardEnter{from{opacity:0;transform:translateY(40px) scale(0.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+.slide.active .scope-col{animation:colEnter .7s cubic-bezier(0.4,0,0.2,1) both}
+.slide.active .scope-col:nth-child(1){animation-delay:.1s}
+.slide.active .scope-col:nth-child(2){animation-delay:.2s}
+.slide.active .scope-col:nth-child(3){animation-delay:.3s}
+.slide.active .scope-col:nth-child(4){animation-delay:.4s}
+@keyframes colEnter{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:translateX(0)}}
+.slide.active .matrix-card{animation:matrixEnter .6s cubic-bezier(0.4,0,0.2,1) both}
+.slide.active .matrix-card:nth-child(1){animation-delay:.1s}
+.slide.active .matrix-card:nth-child(2){animation-delay:.2s}
+.slide.active .matrix-card:nth-child(3){animation-delay:.3s}
+.slide.active .matrix-card:nth-child(4){animation-delay:.4s}
+@keyframes matrixEnter{from{opacity:0;transform:scale(0.9)}to{opacity:1;transform:scale(1)}}
+.slide.active .journey-step{animation:stepEnter .6s cubic-bezier(0.4,0,0.2,1) both}
+.slide.active .journey-step:nth-child(1){animation-delay:.1s}
+.slide.active .journey-step:nth-child(2){animation-delay:.2s}
+.slide.active .journey-step:nth-child(3){animation-delay:.3s}
+.slide.active .journey-step:nth-child(4){animation-delay:.4s}
+.slide.active .journey-step:nth-child(5){animation-delay:.5s}
+.slide.active .journey-step:nth-child(6){animation-delay:.6s}
+@keyframes stepEnter{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.slide.active .benefit-kpi{animation:kpiEnter .5s cubic-bezier(0.4,0,0.2,1) both}
+.slide.active .benefit-kpi:nth-child(1){animation-delay:.05s}
+.slide.active .benefit-kpi:nth-child(2){animation-delay:.1s}
+.slide.active .benefit-kpi:nth-child(3){animation-delay:.15s}
+.slide.active .benefit-kpi:nth-child(4){animation-delay:.2s}
+.slide.active .benefit-kpi:nth-child(5){animation-delay:.25s}
+.slide.active .benefit-kpi:nth-child(6){animation-delay:.3s}
+.slide.active .benefit-kpi:nth-child(7){animation-delay:.35s}
+.slide.active .benefit-kpi:nth-child(8){animation-delay:.4s}
+.slide.active .benefit-kpi:nth-child(9){animation-delay:.45s}
+.slide.active .benefit-kpi:nth-child(10){animation-delay:.5s}
+@keyframes kpiEnter{from{opacity:0;transform:translateY(20px) scale(0.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+</style>
+<!--<base target="_blank">--><base href="." target="_blank">
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-glow bg-glow-1"></div>
+<div class="bg-glow bg-glow-2"></div>
+
+<nav class="nav-bar">
+<div class="nav-logo">ULMA <span>ADMINTECH</span></div>
+<div class="nav-progress" id="navProgress"><div class="nav-dot active"></div><div class="nav-dot"></div><div class="nav-dot"></div><div class="nav-dot"></div><div class="nav-dot"></div><div class="nav-dot"></div><div class="nav-dot"></div><div class="nav-dot"></div><div class="nav-dot"></div><div class="nav-dot"></div><div class="nav-dot"></div><div class="nav-dot"></div></div>
+<div class="nav-controls">
+<span class="slide-counter" id="slideCounter">1 / 12</span>
+<button class="nav-btn" onclick="prevSlide()" title="Anterior">‹</button>
+<button class="nav-btn" onclick="nextSlide()" title="Siguiente">›</button>
+</div>
+</nav>
+
+<div class="slides-container" id="slidesContainer">
+
+<!-- SLIDE 1 -->
+<div class="slide slide-hero active" data-slide="1">
+<div class="hero-content">
+<div class="hero-badge"><span>◆</span> Fase 2 — Modelo Organizativo</div>
+<h1 class="hero-title">FASE 2</h1>
+<p class="hero-subtitle">Modelo Organizativo y Gestión del Cambio</p>
+<div class="hero-claim">"De la automatización a la adopción real."</div>
+</div>
+<div class="hero-visual">
+<div class="hero-icon">🤖</div>
+<div class="hero-icon">👥</div>
+<div class="hero-icon">⚡</div>
+</div>
+<div class="slide-footer">
+<span>Proyecto AdminTech / Pool Administrativo ULMA</span>
+<span class="confidential">🔒 Confidencial — Comité de Dirección</span>
+</div>
+</div>
+
+<!-- SLIDE 2 -->
+<div class="slide slide-starting" data-slide="2">
+<div class="slide-header">
+<div class="slide-label">Punto de partida</div>
+<h2 class="slide-title">La tecnología por sí sola no transforma la organización</h2>
+</div>
+<div class="diagram-container">
+<div class="diagram-node tech"><div class="node-icon">🤖</div><div class="node-label">Tecnología</div><div class="node-desc">IA &amp; Automatización</div></div>
+<div class="diagram-arrow"></div>
+<div class="diagram-node people"><div class="node-icon">👥</div><div class="node-label">Personas</div><div class="node-desc">Adopción &amp; Skills</div></div>
+<div class="diagram-arrow"></div>
+<div class="diagram-node org"><div class="node-icon">🏗️</div><div class="node-label">Organización</div><div class="node-desc">Modelo &amp; Procesos</div></div>
+<div class="diagram-arrow"></div>
+<div class="diagram-node impact"><div class="node-icon">🎯</div><div class="node-label">Impacto</div><div class="node-desc">Valor de negocio</div></div>
+</div>
+<div class="key-messages">
+<div class="key-msg"><div class="msg-num">01</div><p>La IA <strong>habilita</strong> el cambio, pero no lo garantiza</p></div>
+<div class="key-msg"><div class="msg-num">02</div><p>El impacto real depende del <strong>modelo organizativo</strong></p></div>
+<div class="key-msg"><div class="msg-num">03</div><p>La <strong>adopción</strong> de los profesionales es crítica</p></div>
+<div class="key-msg"><div class="msg-num">04</div><p>Rediseñar <strong>tareas, roles y capacidades</strong></p></div>
+</div>
+<div class="slide-footer"><span>Current vs Future Administrative Model</span><span class="confidential">🔒 Confidencial</span></div>
+</div>
+
+<!-- SLIDE 3 -->
+<div class="slide slide-objective" data-slide="3">
+<div class="slide-header" style="position:relative;top:0;left:0;margin-bottom:40px;">
+<div class="slide-label">Objetivo estratégico</div>
+<h2 class="slide-title" style="max-width:100%;">Traducir la implantación tecnológica en un modelo operativo sostenible</h2>
+</div>
+<div class="objective-statement">Definir el impacto organizativo de la IA sobre el pool administrativo</div>
+<div class="objective-schema">
+<div class="schema-pill"><span class="pill-icon">📋</span> Tareas</div>
+<div class="schema-pill"><span class="pill-icon">🔄</span> Procesos</div>
+<div class="schema-pill"><span class="pill-icon">👤</span> Roles</div>
+<div class="schema-pill"><span class="pill-icon">🧠</span> Capacidades</div>
+<div class="schema-pill"><span class="pill-icon">🏢</span> Estructura</div>
+<div class="schema-pill"><span class="pill-icon">📊</span> Dimensionamiento</div>
+<div class="schema-pill"><span class="pill-icon">⚙️</span> Modelo operativo</div>
+</div>
+<div class="objective-final"><p>Crear un pool administrativo eficiente, transversal y escalable</p></div>
+<div class="slide-footer"><span>Objetivo General — Fase 2</span><span class="confidential">🔒 Confidencial</span></div>
+</div>
+
+<!-- SLIDE 4 -->
+<div class="slide slide-specific" data-slide="4">
+<div class="slide-header" style="position:relative;top:0;left:0;margin-bottom:40px;">
+<div class="slide-label">Objetivos específicos</div>
+<h2 class="slide-title" style="max-width:100%;">8 pilares de transformación</h2>
+</div>
+<div class="obj-grid">
+<div class="obj-card"><div class="card-icon">🎯</div><h3>Impacto IA en tareas</h3><p>Mapeo de tareas afectadas por automatización e IA generativa</p></div>
+<div class="obj-card"><div class="card-icon">📊</div><h3>Clasificación futura</h3><p>Categorización: permanecen, asistidas, automatizadas, eliminadas</p></div>
+<div class="obj-card"><div class="card-icon">🏗️</div><h3>Diseño del nuevo pool</h3><p>Arquitectura organizativa del pool administrativo transversal</p></div>
+<div class="obj-card"><div class="card-icon">👤</div><h3>Definición de roles</h3><p>Nuevos perfiles, responsabilidades y niveles de especialización</p></div>
+<div class="obj-card"><div class="card-icon">📈</div><h3>Dimensionamiento / FTE</h3><p>Cálculo de necesidades de personal futuro post-IA</p></div>
+<div class="obj-card"><div class="card-icon">🧠</div><h3>Skills y capacidades</h3><p>Competencias digitales, polivalencia y nuevas habilidades</p></div>
+<div class="obj-card"><div class="card-icon">🔍</div><h3>Identificación de gaps</h3><p>Brechas entre capacidades actuales y necesarias</p></div>
+<div class="obj-card"><div class="card-icon">🚀</div><h3>Gestión del cambio</h3><p>Estrategia de adopción, comunicación y acompañamiento</p></div>
+</div>
+<div class="slide-footer"><span>Objetivos Específicos — Fase 2</span><span class="confidential">🔒 Confidencial</span></div>
+</div>
+
+<!-- SLIDE 5 -->
+<div class="slide slide-commercial" data-slide="5">
+<div class="slide-header" style="position:relative;top:0;left:0;margin-bottom:30px;">
+<div class="slide-label">Mensaje clave</div>
+<h2 class="slide-title" style="max-width:100%;">La Fase 2 convierte la inversión tecnológica en impacto operativo real</h2>
+</div>
+<div class="commercial-layout">
+<div class="commercial-left">
+<div class="commercial-claim">Technology Enablement → Organizational Adoption → Business Impact</div>
+<div class="commercial-flow">
+<div class="flow-step step-1">Enablement<br>Tecnológico</div>
+<span class="flow-arrow">→</span>
+<div class="flow-step step-2">Adopción<br>Organizativa</div>
+<span class="flow-arrow">→</span>
+<div class="flow-step step-3">Impacto de<br>Negocio</div>
+</div>
+</div>
+<div class="commercial-right">
+<div class="benefit-item"><div class="benefit-icon">🚫</div><h4>Evita IA aislada</h4><p>La tecnología sin modelo operativo genera silos</p></div>
+<div class="benefit-item"><div class="benefit-icon">🤝</div><h4>Reduce resistencias</h4><p>Gestión proactiva del cambio desde el diseño</p></div>
+<div class="benefit-item"><div class="benefit-icon">🌉</div><h4>Facilita transición</h4><p>Roadmap claro de evolución organizativa</p></div>
+<div class="benefit-item"><div class="benefit-icon">📋</div><h4>Clarifica responsabilidades</h4><p>Roles definidos y gobernanza transparente</p></div>
+<div class="benefit-item"><div class="benefit-icon">⚡</div><h4>Optimiza capacidad</h4><p>Asignación eficiente del talento administrativo</p></div>
+<div class="benefit-item"><div class="benefit-icon">📈</div><h4>Escala eficiencia</h4><p>Modelo replicable y sostenible en el tiempo</p></div>
+</div>
+</div>
+<div class="slide-footer"><span>Valor Estratégico — Fase 2</span><span class="confidential">🔒 Confidencial</span></div>
+</div>
+
+<!-- SLIDE 6 -->
+<div class="slide slide-scope" data-slide="6">
+<div class="slide-header" style="position:relative;top:0;left:0;margin-bottom:30px;">
+<div class="slide-label">Alcance global</div>
+<h2 class="slide-title" style="max-width:100%;">4 bloques de transformación</h2>
+</div>
+<div class="scope-columns">
+<div class="scope-col">
+<div class="scope-num">01</div>
+<div class="scope-icon">🎯</div>
+<h3>Impacto IA en tareas</h3>
+<p>Análisis de cómo la IA transforma el trabajo administrativo diario</p>
+<div class="scope-deliverables">
+<div class="deliverable">Matriz de impacto IA</div>
+<div class="deliverable">Current vs Future Tasks</div>
+<div class="deliverable">Critical Tasks Map</div>
+</div>
+<div class="scope-connector"></div>
+</div>
+<div class="scope-col">
+<div class="scope-num">02</div>
+<div class="scope-icon">🏗️</div>
+<h3>Modelo organizativo</h3>
+<p>Diseño del futuro Pool Administrativo: estructura, roles y gobernanza</p>
+<div class="scope-deliverables">
+<div class="deliverable">Estructura funcional</div>
+<div class="deliverable">Organigrama preliminar</div>
+<div class="deliverable">Governance model</div>
+</div>
+<div class="scope-connector"></div>
+</div>
+<div class="scope-col">
+<div class="scope-num">03</div>
+<div class="scope-icon">📊</div>
+<h3>Dimensionamiento</h3>
+<p>Cuantificación de necesidades y definición de capacidades requeridas</p>
+<div class="scope-deliverables">
+<div class="deliverable">Capacity model</div>
+<div class="deliverable">Skills matrix</div>
+<div class="deliverable">FTE futuro</div>
+</div>
+<div class="scope-connector"></div>
+</div>
+<div class="scope-col">
+<div class="scope-num">04</div>
+<div class="scope-icon">🚀</div>
+<h3>Gestión del cambio</h3>
+<p>Estrategia de adopción, comunicación y acompañamiento al nuevo modelo</p>
+<div class="scope-deliverables">
+<div class="deliverable">Change roadmap</div>
+<div class="deliverable">Training plan</div>
+<div class="deliverable">Adoption KPIs</div>
+</div>
+</div>
+</div>
+<div class="slide-footer"><span>Operating Model — 4 Bloques</span><span class="confidential">🔒 Confidencial</span></div>
+</div>
+
+<!-- SLIDE 7 -->
+<div class="slide slide-block1" data-slide="7">
+<div class="slide-header" style="position:relative;top:0;left:0;margin-bottom:30px;">
+<div class="slide-label">Bloque 1 — Impacto IA</div>
+<h2 class="slide-title" style="max-width:100%;">¿Cómo cambia el trabajo administrativo?</h2>
+</div>
+<div class="matrix-container">
+<div class="matrix-card stay">
+<div class="matrix-pct">~30%</div>
+<h4>Permanecen</h4>
+<p>Tareas que requieren juicio humano, creatividad y relación interpersonal</p>
+<div class="matrix-examples">• Decisiones estratégicas<br>• Negociación con stakeholders<br>• Resolución de conflictos complejos</div>
+</div>
+<div class="matrix-card assisted">
+<div class="matrix-pct">~40%</div>
+<h4>Asistidas por IA</h4>
+<p>Tareas donde la IA potencia la productividad del profesional</p>
+<div class="matrix-examples">• Redacción asistida<br>• Análisis de datos con IA<br>• Búsqueda inteligente de información</div>
+</div>
+<div class="matrix-card auto">
+<div class="matrix-pct">~20%</div>
+<h4>Automatizadas</h4>
+<p>Tareas repetitivas y regladas que pasan a ser ejecutadas por sistemas</p>
+<div class="matrix-examples">• Generación de informes rutinarios<br>• Validaciones automáticas<br>• Procesamiento de documentos</div>
+</div>
+<div class="matrix-card remove">
+<div class="matrix-pct">~10%</div>
+<h4>Eliminadas / Reducidas</h4>
+<p>Tareas que dejan de tener sentido o se minimizan drásticamente</p>
+<div class="matrix-examples">• Búsquedas manuales extensas<br>• Tareas duplicadas entre áreas<br>• Procesos obsoletos</div>
+</div>
+</div>
+<div class="block1-additional">
+<div class="add-card">
+<h5>⚠️ Riesgos operativos</h5>
+<ul>
+<li>Dependencia excesiva de IA sin supervisión</li>
+<li>Pérdida de conocimiento tácito</li>
+<li>Resistencia al cambio de modelo</li>
+</ul>
+</div>
+<div class="add-card">
+<h5>⚡ Quick wins</h5>
+<ul>
+<li>Automatización de reportes mensuales</li>
+<li>Asistente IA para comunicación</li>
+<li>Centralización de consultas frecuentes</li>
+</ul>
+</div>
+<div class="add-card">
+<h5>🔀 Especialización vs Centralización</h5>
+<ul>
+<li>Tareas genéricas → Pool centralizado</li>
+<li>Tareas especializadas → Áreas especialistas</li>
+<li>Modelo híbrido con gobernanza clara</li>
+</ul>
+</div>
+</div>
+<div class="slide-footer"><span>Task Impact Matrix — Bloque 1</span><span class="confidential">🔒 Confidencial</span></div>
+</div>
+
+<!-- SLIDE 8 -->
+<div class="slide slide-block2" data-slide="8">
+<div class="slide-header" style="position:relative;top:0;left:0;margin-bottom:30px;">
+<div class="slide-label">Bloque 2 — Modelo Organizativo</div>
+<h2 class="slide-title" style="max-width:100%;">Diseño del futuro Pool Administrativo</h2>
+</div>
+<div class="org-model">
+<div class="org-visual">
+<div class="org-tier">
+<div class="org-box governance" style="flex:1;">
+<div class="box-label">Gobernanza</div>
+<div>Steering Committee<br>Pool + Áreas</div>
+</div>
+</div>
+<div class="org-connector"><div class="v-line"></div></div>
+<div class="org-tier">
+<div class="org-box pool" style="flex:2;">
+<div class="box-label">Pool Administrativo</div>
+<div>Transversal · Polivalente · Escalable</div>
+</div>
+<div class="org-box areas" style="flex:1;">
+<div class="box-label">Áreas Especialistas</div>
+<div>Tareas específicas<br>de negocio</div>
+</div>
+</div>
+<div class="org-connector"><div class="v-line"></div></div>
+<div class="org-tier">
+<div class="org-box" style="flex:1;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);color:var(--gray-500);">
+<div class="box-label">Operación</div>
+<div>Ejecución diaria<br>con soporte IA</div>
+</div>
+<div class="org-box" style="flex:1;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);color:var(--gray-500);">
+<div class="box-label">Calidad</div>
+<div>Supervisión<br>&amp; Control</div>
+</div>
+<div class="org-box" style="flex:1;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);color:var(--gray-500);">
+<div class="box-label">Mejora</div>
+<div>Optimización<br>continua</div>
+</div>
+</div>
+</div>
+<div class="org-details">
+<div class="detail-card">
+<h4>🎯 Qué entra al pool</h4>
+<p>Tareas transversales, repetitivas y susceptibles de estandarización: gestión documental, atención a consultas, procesos administrativos comunes.</p>
+</div>
+<div class="detail-card">
+<h4>🏢 Qué permanece en áreas</h4>
+<p>Tareas especializadas vinculadas al conocimiento de negocio: análisis sectorial, relación con clientes específicos, decisiones técnicas.</p>
+</div>
+<div class="detail-card">
+<h4>👤 Roles del pool</h4>
+<p>Coordinador de Pool, Administrativo Polivalente, Especialista IA, Quality Assurance, Analista de Procesos.</p>
+</div>
+<div class="detail-card">
+<h4>🔗 Relación con áreas</h4>
+<p>Modelo de Service Level Agreement (SLA) con áreas cliente, tickets de solicitud y métricas de satisfacción.</p>
+</div>
+</div>
+</div>
+<div class="slide-footer"><span>Operating Model — Bloque 2</span><span class="confidential">🔒 Confidencial</span></div>
+</div>
+
+<!-- SLIDE 9 -->
+<div class="slide slide-block3" data-slide="9">
+<div class="slide-header" style="position:relative;top:0;left:0;margin-bottom:30px;">
+<div class="slide-label">Bloque 3 — Dimensionamiento</div>
+<h2 class="slide-title" style="max-width:100%;">Del volumen de tareas al talento necesario</h2>
+</div>
+<div class="split-layout">
+<div class="split-panel quant">
+<div class="panel-header">
+<div class="panel-icon">📊</div>
+<h3>Cuantitativo</h3>
+</div>
+<div class="panel-items">
+<div class="panel-item"><div class="item-dot"></div><span>Volumen de tareas actuales y futuras</span></div>
+<div class="panel-item"><div class="item-dot"></div><span>Frecuencia y periodicidad por proceso</span></div>
+<div class="panel-item"><div class="item-dot"></div><span>Carga de trabajo medida en horas/FTE</span></div>
+<div class="panel-item"><div class="item-dot"></div><span>Proyección FTE futuro post-automatización</span></div>
+<div class="panel-item"><div class="item-dot"></div><span>Modelo de capacidad por escenario</span></div>
+</div>
+</div>
+<div class="split-panel qual">
+<div class="panel-header">
+<div class="panel-icon">🧠</div>
+<h3>Cualitativo</h3>
+</div>
+<div class="panel-items">
+<div class="panel-item"><div class="item-dot"></div><span>Skills técnicos y digitales requeridos</span></div>
+<div class="panel-item"><div class="item-dot"></div><span>Polivalencia y capacidad de rotación</span></div>
+<div class="panel-item"><div class="item-dot"></div><span>Competencias en herramientas IA</span></div>
+<div class="panel-item"><div class="item-dot"></div><span>Gaps de formación identificados</span></div>
+<div class="panel-item"><div class="item-dot"></div><span>Plan de upskilling y reskilling</span></div>
+</div>
+</div>
+<div class="split-message">"La eficiencia no se mide solo en headcount, sino en la calidad del talento que opera el modelo."</div>
+</div>
+<div class="slide-footer"><span>Capacity &amp; Skills — Bloque 3</span><span class="confidential">🔒 Confidencial</span></div>
+</div>
+
+<!-- SLIDE 10 -->
+<div class="slide slide-block4" data-slide="10">
+<div class="slide-header" style="position:relative;top:0;left:0;margin-bottom:30px;">
+<div class="slide-label">Bloque 4 — Gestión del Cambio</div>
+<h2 class="slide-title" style="max-width:100%;">Asegurar la adopción del nuevo modelo</h2>
+</div>
+<div class="journey-timeline">
+<div class="journey-step">
+<div class="step-node">👥</div>
+<h4>Stakeholders</h4>
+<p>Mapa de influencia y análisis de impacto por perfil</p>
+</div>
+<div class="journey-step">
+<div class="step-node">📢</div>
+<h4>Comunicación</h4>
+<p>Plan de comunicación interna y storytelling del cambio</p>
+</div>
+<div class="journey-step">
+<div class="step-node">🎓</div>
+<h4>Formación</h4>
+<p>Programa de capacitación en nuevas herramientas y procesos</p>
+</div>
+<div class="journey-step">
+<div class="step-node">🚀</div>
+<h4>Onboarding</h4>
+<p>Integración al nuevo modelo con mentoría y acompañamiento</p>
+</div>
+<div class="journey-step">
+<div class="step-node">🤝</div>
+<h4>Acompañamiento</h4>
+<p>Soporte continuo durante los primeros meses de operación</p>
+</div>
+<div class="journey-step">
+<div class="step-node">📈</div>
+<h4>Indicadores</h4>
+<p>KPIs de adopción, satisfacción y eficiencia operativa</p>
+</div>
+</div>
+<div class="journey-message"><p>"La transformación ocurre cuando las personas adoptan la nueva forma de trabajar."</p></div>
+<div class="slide-footer"><span>Change Management Journey — Bloque 4</span><span class="confidential">🔒 Confidencial</span></div>
+</div>
+
+<!-- SLIDE 11 -->
+<div class="slide slide-benefits" data-slide="11">
+<div class="slide-header" style="position:relative;top:0;left:0;margin-bottom:30px;">
+<div class="slide-label">Impacto esperado</div>
+<h2 class="slide-title" style="max-width:100%;">Impacto esperado del nuevo modelo administrativo</h2>
+</div>
+<div class="benefits-dashboard">
+<div class="benefit-kpi"><div class="kpi-icon">⚡</div><h4>Mayor eficiencia</h4><div class="kpi-desc">Reducción de tiempos en tareas administrativas rutinarias</div></div>
+<div class="benefit-kpi"><div class="kpi-icon">📈</div><h4>Mayor escalabilidad</h4><div class="kpi-desc">Modelo replicable ante crecimiento o nuevas áreas</div></div>
+<div class="benefit-kpi"><div class="kpi-icon">🔗</div><h4>Menos dependencia</h4><div class="kpi-desc">Reducción de cuellos de botella personales</div></div>
+<div class="benefit-kpi"><div class="kpi-icon">🔄</div><h4>Más polivalencia</h4><div class="kpi-desc">Profesionales capacitados en múltiples funciones</div></div>
+<div class="benefit-kpi"><div class="kpi-icon">📋</div><h4>Claridad organizativa</h4><div class="kpi-desc">Roles, responsabilidades y gobernanza definidos</div></div>
+<div class="benefit-kpi"><div class="kpi-icon">🎯</div><h4>Mejor asignación</h4><div class="kpi-desc">Talentos alineados con tareas de mayor valor</div></div>
+<div class="benefit-kpi"><div class="kpi-icon">🤖</div><h4>Reducción manualidades</h4><div class="kpi-desc">Automatización de tareas repetitivas y de bajo valor</div></div>
+<div class="benefit-kpi"><div class="kpi-icon">😊</div><h4>Mejor experiencia empleado</h4><div class="kpi-desc">Trabajo más significativo y menos frustrante</div></div>
+<div class="benefit-kpi"><div class="kpi-icon">🔍</div><h4>Mayor trazabilidad</h4><div class="kpi-desc">Visibilidad completa de procesos y estados</div></div>
+<div class="benefit-kpi"><div class="kpi-icon">🧠</div><h4>Adopción real IA</h4><div class="kpi-desc">IA integrada en el flujo de trabajo diario</div></div>
+</div>
+<div class="benefits-summary">
+<div class="summary-stat"><div class="stat-num">~30%</div><div class="stat-label">Reducción tareas manuales</div></div>
+<div class="summary-stat"><div class="stat-num">~40%</div><div class="stat-label">Tareas asistidas por IA</div></div>
+<div class="summary-stat"><div class="stat-num">100%</div><div class="stat-label">Roles redefinidos</div></div>
+<div class="summary-stat"><div class="stat-num">1</div><div class="stat-label">Pool transversal unificado</div></div>
+</div>
+<div class="slide-footer"><span>Beneficios Esperados — Dashboard</span><span class="confidential">🔒 Confidencial</span></div>
+</div>
+
+<!-- SLIDE 12 -->
+<div class="slide slide-closing" data-slide="12">
+<div class="closing-content">
+<h2 class="closing-title">La transformación administrativa es organizativa, no solo tecnológica</h2>
+<div class="closing-message">La implantación de IA solo genera valor cuando se acompaña de un rediseño organizativo, nuevas capacidades y una adopción real del modelo.</div>
+<div class="closing-visual">
+<div class="closing-node people">👥</div>
+<div class="closing-connector"></div>
+<div class="closing-node ai">🤖</div>
+<div class="closing-connector"></div>
+<div class="closing-node ops">⚙️</div>
+</div>
+<div class="closing-claim">From Automation <span>→</span> Operational Transformation</div>
+</div>
+<div class="slide-footer"><span>ULMA AdminTech — Fase 2</span><span class="confidential">🔒 Confidencial — Comité de Dirección</span></div>
+</div>
+
+</div>
+
+<script>
+let currentSlide=1;
+const totalSlides=12;
+const navProgress=document.getElementById('navProgress');
+for(let i=1;i<=totalSlides;i++){const dot=document.createElement('div');dot.className='nav-dot'+(i===1?' active':'');dot.onclick=()=>goToSlide(i);navProgress.appendChild(dot);}
+function updateSlide(){document.querySelectorAll('.slide').forEach(slide=>{const num=parseInt(slide.dataset.slide);slide.classList.remove('active','prev');if(num===currentSlide)slide.classList.add('active');else if(num<currentSlide)slide.classList.add('prev');});document.querySelectorAll('.nav-dot').forEach((dot,i)=>dot.classList.toggle('active',i+1===currentSlide));document.getElementById('slideCounter').textContent=currentSlide+' / '+totalSlides;}
+function nextSlide(){if(currentSlide<totalSlides){currentSlide++;updateSlide();}}
+function prevSlide(){if(currentSlide>1){currentSlide--;updateSlide();}}
+function goToSlide(n){currentSlide=n;updateSlide();}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();nextSlide();}else if(e.key==='ArrowLeft'){e.preventDefault();prevSlide();}});
+let touchStartX=0;
+document.addEventListener('touchstart',e=>{touchStartX=e.changedTouches[0].screenX;});
+document.addEventListener('touchend',e=>{const diff=touchStartX-e.changedTouches[0].screenX;if(Math.abs(diff)>50){if(diff>0)nextSlide();else prevSlide();}});
+</script>
+
+</body></html>
